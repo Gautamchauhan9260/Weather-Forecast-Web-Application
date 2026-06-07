@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Live weather lookup</p>
+                <h1>Weather Forecast</h1>
+                <p class="subtitle">Search any city and get current weather, local time, comfort details, and recent searches.</p>
+            </div>
+
+            <div class="controls">
+                <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark and light mode" title="Toggle theme">
+                    <span id="themeIcon">☾</span>
+                </button>
+                <div class="unit-switch" aria-label="Temperature unit switch">
+                    <button class="unit-button active" type="button" data-unit="c">°C</button>
+                    <button class="unit-button" type="button" data-unit="f">°F</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-panel" aria-label="Weather search">
+            <form id="weatherForm" novalidate>
+                <label for="cityInput">City name</label>
+                <div class="search-row">
+                    <input id="cityInput" name="city" type="text" placeholder="Enter city, e.g. London" autocomplete="off">
+                    <button type="submit">Search</button>
+                </div>
+                <p class="message" id="message" role="status"></p>
+            </form>
+        </section>
+
+        <div class="spinner hidden" id="loadingSpinner" aria-label="Loading weather data"></div>
+
+        <section class="weather-card hidden" id="weatherCard" aria-live="polite">
+            <div class="weather-main">
+                <div>
+                    <p class="date-time" id="dateTime"></p>
+                    <h2 id="locationName"></h2>
+                    <p class="condition" id="condition"></p>
+                </div>
+                <img id="weatherIcon" src="" alt="Weather icon">
+            </div>
+
+            <div class="temperature">
+                <span id="temperature"></span>
+                <small id="unitLabel">°C</small>
+            </div>
+
+            <div class="details-grid">
+                <article>
+                    <span>Feels Like</span>
+                    <strong id="feelsLike"></strong>
+                </article>
+                <article>
+                    <span>Humidity</span>
+                    <strong id="humidity"></strong>
+                </article>
+                <article>
+                    <span>Wind Speed</span>
+                    <strong id="windSpeed"></strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <div class="section-heading">
+                <h2>Recent Searches</h2>
+                <p>Last 10 successful lookups</p>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-history">No searches yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
