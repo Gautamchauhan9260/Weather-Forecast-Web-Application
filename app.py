@@ -198,8 +198,21 @@ def weather():
         )
     except RuntimeError as error:
         return jsonify({"success": False, "message": str(error)}), 500
+    except sqlite3.Error:
+        return (
+            jsonify(
+                {
+                    "success": False,
+                    "message": "Database error. Please redeploy or restart the app.",
+                }
+            ),
+            500,
+        )
+
+
+# Initialize SQLite when Gunicorn imports app:app on Render.
+init_db()
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)

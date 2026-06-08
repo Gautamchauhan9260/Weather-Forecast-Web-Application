@@ -14,7 +14,9 @@ let selectedUnit = localStorage.getItem("weather-unit") || "c";
 // Restore saved theme and unit preferences when the page loads.
 if (localStorage.getItem("weather-theme") === "dark") {
     document.body.classList.add("dark");
-    themeIcon.textContent = "☀";
+    themeIcon.textContent = "Light";
+} else {
+    themeIcon.textContent = "Dark";
 }
 
 setActiveUnit(selectedUnit);
@@ -43,7 +45,7 @@ form.addEventListener("submit", async (event) => {
             body: JSON.stringify({ city }),
         });
 
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
 
         if (!response.ok || !data.success) {
             throw new Error(data.message || "City not found.");
@@ -65,7 +67,7 @@ themeToggle.addEventListener("click", () => {
     document.body.classList.toggle("dark");
     const isDark = document.body.classList.contains("dark");
     localStorage.setItem("weather-theme", isDark ? "dark" : "light");
-    themeIcon.textContent = isDark ? "☀" : "☾";
+    themeIcon.textContent = isDark ? "Light" : "Dark";
 });
 
 unitButtons.forEach((button) => {
@@ -164,9 +166,19 @@ async function loadInitialHistory() {
 
     try {
         const response = await fetch("/history");
-        const data = await response.json();
+        const data = await parseJsonResponse(response);
         renderHistory(data.recent_searches);
     } catch (error) {
         renderHistory([]);
     }
+}
+
+async function parseJsonResponse(response) {
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+        throw new Error("Server returned an error page. Check Render environment variables and redeploy.");
+    }
+
+    return response.json();
 }
